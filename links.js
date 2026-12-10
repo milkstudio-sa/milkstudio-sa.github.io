@@ -24,6 +24,8 @@ window.SITE = {
 
     { ar: "عيّنة مجانية للكافيهات", en: "Free sample for cafés", href: "sample/" },
 
+    { ar: "رأيك", en: "Your feedback", href: "feedback/" },
+
     { ar: "تواصل على واتساب", en: "Chat on WhatsApp", whatsapp: "" },
 
     { ar: "انستقرام", en: "Instagram", href: "https://www.instagram.com/milkstudio.sa/" },

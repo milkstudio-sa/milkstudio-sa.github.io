@@ -20,3 +20,7 @@ The QR code points to `https://milkstudio-sa.github.io/`. That address never cha
 ## Saving form answers
 
 Both forms save answers to a Google Sheet as people type (one row per visit, with a status column). The sheet link goes in `sheetUrl` in `links.js`.
+
+## Feedback
+
+`/feedback/` collects anonymous opinions (tried the cookies, flavour wishes, delivery, notes/complaints) into the **Feedback** tab of the Google Sheet. No visitor code or TikTok pixel on that page; the sheet keeps the date only. Open a topic directly with `?topic=taste`, `flavour`, `delivery` or `note`.
