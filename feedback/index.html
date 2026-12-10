@@ -255,6 +255,10 @@ html,body{overflow-x:clip;max-width:100%}
 .done h2{margin:0;font-family:var(--f-hand);font-weight:400;font-size:40px;line-height:1}
 .done p{margin:0;color:var(--cocoa-soft);max-width:36ch}
 .done .nav{justify-content:center}
+.field.big textarea{min-height:150px;font-size:16px;line-height:1.6}
+.linkish{all:unset;cursor:pointer;align-self:flex-start;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--cocoa)}
+.linkish:focus-visible{outline:2px solid var(--cocoa);outline-offset:3px}
+.fb:empty{display:none}
 .fbwrap{max-width:620px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:22px}
 </style>
   <div class="fbwrap">
@@ -262,21 +266,31 @@ html,body{overflow-x:clip;max-width:100%}
       <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);opacity:0">
 
       <section class="panel show" id="ask" data-step="1">
-        <h1 data-i="h1">Tell us</h1>
+        <h1 data-i="h1">Tell us what's on your mind</h1>
         <p class="lede" data-i="l1">We read every message.</p>
         <div class="anon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
           <span data-i="anon">No name, no number. Your opinion reaches us without anything that identifies you.</span>
         </div>
 
-        <div class="q">
-          <label data-i="topicL">What's it about?</label>
-          <div class="topics" id="topics"></div>
-          <div class="err" id="topicE" hidden></div>
+        <div class="field big">
+          <label for="txt" data-i="txtL">Write here</label>
+          <textarea id="txt" rows="6" maxlength="1500" data-i-ph="txtP" placeholder="Write whatever comes to mind, even a couple of words."></textarea>
         </div>
 
+        <div class="q">
+          <label data-i="topicL">Want to add a detail? (optional)</label>
+          <div class="chips" id="topics"></div>
+        </div>
         <div class="fb" id="fields"></div>
 
+        <button type="button" class="linkish" id="replyToggle" data-i="replyT" aria-expanded="false">Want a reply?</button>
+        <div class="reply" id="replyBox" hidden>
+          <div class="field"><label for="reply" data-i="replyL">WhatsApp number (optional)</label><input id="reply" maxlength="20" inputmode="tel" dir="ltr" placeholder="05XXXXXXXX"></div>
+          <span class="hint" data-i="replyH">Only if you want us to get back to you. Adding a number means this message is no longer anonymous.</span>
+        </div>
+
+        <div class="err" id="emptyE" hidden></div>
         <div class="nav"><span></span><button type="button" class="btn pri" id="send" data-i="send">Send</button></div>
         <div class="err" id="sendE" hidden></div>
       </section>
@@ -304,18 +318,14 @@ const ICON = {
   delivery:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>'
 };
-const TOPICS = [
-  { id:"taste",    img:"../img/cookie-classic-v3.webp" },
-  { id:"flavour",  svg:ICON.flavour },
-  { id:"delivery", svg:ICON.delivery },
-  { id:"note",     svg:ICON.note }
-];
+const TOPICS = ["taste","flavour","delivery","note"];
 const WISHES = ["pecan","pb","lotus","oreo","white","coffee"];
-
 const T = {
- en:{tag:"frozen cookie dough",h1:"Tell us",l1:"We read every message.",
+ en:{tag:"frozen cookie dough",h1:"Tell us what's on your mind",l1:"We read every message.",
   anon:"No name, no number. Your opinion reaches us without anything that identifies you.",
-  topicL:"What's it about?",send:"Send",again:"Send another",home:"Back to milkstudio",
+  txtL:"Write here",txtP:"Write whatever comes to mind, even a couple of words.",
+  topicL:"Want to add a detail? (optional)",chip:{taste:"Rate the taste",flavour:"Suggest a flavour",delivery:"Rate the delivery",note:"It's a complaint"},
+  replyT:"Want a reply?",replyL:"WhatsApp number (optional)",eEmpty:"Write something, or rate, before sending.",send:"Send",again:"Send another",home:"Back to milkstudio",
   tyH:"Got it. Thank you.",tyP:"Every message is read, and the good ideas end up in the oven.",
   t_taste:["I tried the cookies","Taste, baking, the bag"],t_flavour:["A flavour I'd love","What should we make next?"],
   t_delivery:["Delivery","Timing and condition"],t_note:["A note or complaint","Or any other suggestion"],
@@ -329,12 +339,14 @@ const T = {
   condL:"How was the bag when it arrived?",cond:{frozen:"Still frozen",soft:"A little soft",melted:"Thawed"},
   delTxtL:"Anything else about delivery? (optional)",
   noteL:"Write it here",noteP:"Anything: a complaint, an idea, a question",
-  replyL:"Want a reply? (optional)",replyH:"Only if you want us to get back to you. Adding a number means this message is no longer anonymous.",replyP:"05XXXXXXXX",
+  replyH:"Only if you want us to get back to you. Adding a number means this message is no longer anonymous.",replyP:"05XXXXXXXX",
   eTopic:"Pick what your message is about.",eRate:"Tap a cookie to rate.",eWish:"Pick a flavour or write one.",eNote:"Write your message.",eSend:"It didn't send. Check your connection and try again.",
   sending:"Sending…"},
- ar:{tag:"عجينة كوكيز مجمّدة",h1:"قل لنا",l1:"نقرأ كل رسالة.",
+ ar:{tag:"عجينة كوكيز مجمّدة",h1:"قل لنا وش في بالك",l1:"نقرأ كل رسالة.",
   anon:"بدون اسم وبدون رقم. رأيك يوصلنا بدون أي شي يعرّف عنك.",
-  topicL:"عن وش رأيك؟",send:"أرسل",again:"رأي ثاني",home:"رجوع للصفحة الرئيسية",
+  txtL:"اكتب هنا",txtP:"اكتب اللي في بالك، ولو كلمتين.",
+  topicL:"تبي تضيف تفاصيل؟ (اختياري)",chip:{taste:"قيّم الطعم",flavour:"اقترح نكهة",delivery:"قيّم التوصيل",note:"هذي شكوى"},
+  replyT:"تبي نرد عليك؟",replyL:"رقم الواتساب (اختياري)",eEmpty:"اكتب شي، أو قيّم، قبل الإرسال.",send:"أرسل",again:"رأي ثاني",home:"رجوع للصفحة الرئيسية",
   tyH:"وصلنا. شكراً.",tyP:"نقرأ كل رسالة، والأفكار الحلوة تروح للفرن.",
   t_taste:["جربت الكوكيز","الطعم، الخبز، الكيس"],t_flavour:["نكهة تتمنونها","وش نسوي بعدين؟"],
   t_delivery:["التوصيل","الوقت وحالة الطلب"],t_note:["ملاحظة أو شكوى","أو أي اقتراح ثاني"],
@@ -348,7 +360,7 @@ const T = {
   condL:"كيف كان الكيس لما وصل؟",cond:{frozen:"مجمّد تمام",soft:"ليّن شوي",melted:"ذاب"},
   delTxtL:"شي ثاني عن التوصيل؟ (اختياري)",
   noteL:"اكتبها هنا",noteP:"أي شي: شكوى، فكرة، سؤال",
-  replyL:"تبي نرد عليك؟ (اختياري)",replyH:"بس لو تبي نتواصل معك. إذا كتبت رقمك، الرسالة ما تصير بدون اسم.",replyP:"05XXXXXXXX",
+  replyH:"بس لو تبي نتواصل معك. إذا كتبت رقمك، الرسالة ما تصير بدون اسم.",replyP:"05XXXXXXXX",
   eTopic:"اختر عن وش رأيك.",eRate:"اضغط على كوكيز عشان تقيّم.",eWish:"اختر نكهة أو اكتب وحدة.",eNote:"اكتب رسالتك.",eSend:"ما وصلت. تأكد من الإنترنت وجرب مرة ثانية.",
   sending:"جاري الإرسال…"}
 };
@@ -360,47 +372,32 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 function renderTopics(){
   const t=T[lang];
-  $("topics").innerHTML=TOPICS.map(x=>{const [b,s]=t["t_"+x.id];
-    return `<button type="button" class="topic" data-topic="${x.id}" aria-pressed="${topic===x.id}">${x.img?`<img src="${x.img}" alt="">`:x.svg}<b>${b}</b><span>${s}</span></button>`}).join("");
+  $("topics").innerHTML=TOPICS.map(id=>`<button type="button" class="chip" data-topic="${id}" aria-pressed="${topic===id}">${t.chip[id]}</button>`).join("");
 }
 const chips=(key,opts,multi)=>`<div class="chips">${Object.entries(opts).map(([v,l])=>{
   const on = multi ? st.wishes.has(v) : st[key]===v;
   return `<button type="button" class="chip" data-chip="${key}" data-v="${v}" aria-pressed="${on}">${l}</button>`}).join("")}</div>`;
 function rating(){
   const t=T[lang];
-  return `<div class="q"><label data-i="rateL">${t.rateL}</label><div class="rate">${[1,2,3,4,5].map(n=>
+  return `<div class="q"><label>${t.rateL}</label><div class="rate">${[1,2,3,4,5].map(n=>
     `<button type="button" data-rate="${n}" class="${n<=st.rating?"on":""}" aria-label="${n} / 5 · ${t.rates[n]}" aria-pressed="${n===st.rating}"><img src="../img/cookie-classic-v3.webp" alt=""></button>`).join("")}
-    <span class="lbl">${t.rates[st.rating]||""}</span></div><div class="err" id="rateE" hidden></div></div>`;
-}
-function field(id,label,ph,rows){
-  const v=$(id)?$(id).value:"";
-  return `<div class="field"><label for="${id}">${label}</label>${rows?`<textarea id="${id}" rows="${rows}" maxlength="1000" placeholder="${ph||""}">${esc(v)}</textarea>`:`<input id="${id}" maxlength="80" placeholder="${ph||""}" value="${esc(v)}">`}</div>`;
+    <span class="lbl">${t.rates[st.rating]||""}</span></div></div>`;
 }
 function renderFields(){
   const t=T[lang], f=$("fields");
-  if(!topic){ f.innerHTML=""; return; }
-  const keep={}; f.querySelectorAll("input,textarea").forEach(el=>keep[el.id]=el.value);
+  const keepWish=$("wishTxt")?$("wishTxt").value:"";
   let h="";
-  if(topic==="taste") h = rating()
-    + `<div class="q"><label>${t.whichL}</label>${chips("which",t.which)}</div>`
-    + `<div class="q"><label>${t.bakeL}</label>${chips("bake",t.bake)}</div>`
-    + field("txt",t.tasteTxtL,"",3);
+  if(topic==="taste") h = rating() + `<div class="q"><label>${t.whichL}</label>${chips("which",t.which)}</div>` + `<div class="q"><label>${t.bakeL}</label>${chips("bake",t.bake)}</div>`;
   if(topic==="flavour") h = `<div class="q"><label>${t.wishL}</label>${chips("wish",t.wish,true)}</div>`
-    + field("wishTxt",t.wishTxtL,t.wishTxtP) + `<div class="err" id="wishE" hidden></div>`;
-  if(topic==="delivery") h = rating()
-    + `<div class="q"><label>${t.timeL}</label>${chips("time",t.time)}</div>`
-    + `<div class="q"><label>${t.condL}</label>${chips("cond",t.cond)}</div>`
-    + field("txt",t.delTxtL,"",3);
-  if(topic==="note") h = field("txt",t.noteL,t.noteP,5) + `<div class="err" id="noteE" hidden></div>`
-    + `<div class="reply">${field("reply",t.replyL,t.replyP)}<span class="hint">${t.replyH}</span></div>`;
+    + `<div class="field"><label for="wishTxt">${t.wishTxtL}</label><input id="wishTxt" maxlength="80" placeholder="${t.wishTxtP}"></div>`;
+  if(topic==="delivery") h = rating() + `<div class="q"><label>${t.timeL}</label>${chips("time",t.time)}</div>` + `<div class="q"><label>${t.condL}</label>${chips("cond",t.cond)}</div>`;
   f.innerHTML=h;
-  Object.entries(keep).forEach(([id,v])=>{ if($(id)) $(id).value=v; });
-  if($("reply")){ $("reply").inputMode="tel"; $("reply").dir="ltr"; }
+  if($("wishTxt")) $("wishTxt").value=keepWish;
 }
 
 document.addEventListener("click",e=>{
   const tp=e.target.closest("[data-topic]");
-  if(tp){ topic=tp.dataset.topic; st.rating=0; $("topicE").hidden=true; renderTopics(); renderFields(); return; }
+  if(tp){ topic = topic===tp.dataset.topic ? null : tp.dataset.topic; st.rating=0; renderTopics(); renderFields(); return; }
   const r=e.target.closest("[data-rate]");
   if(r){ st.rating=+r.dataset.rate; renderFields(); return; }
   const c=e.target.closest("[data-chip]");
@@ -412,22 +409,19 @@ document.addEventListener("click",e=>{
 
 function show(id,msg){ const e=$(id); if(e){ e.textContent=msg; e.hidden=!msg; } }
 function valid(){
-  const t=T[lang];
-  if(!topic){ show("topicE",t.eTopic); return false; }
-  if((topic==="taste"||topic==="delivery") && !st.rating){ show("rateE",t.eRate); return false; }
-  if(topic==="flavour" && !st.wishes.size && !$("wishTxt").value.trim()){ show("wishE",t.eWish); return false; }
-  if(topic==="note" && !$("txt").value.trim()){ show("noteE",t.eNote); return false; }
-  return true;
+  const has = $("txt").value.trim() || st.rating || st.wishes.size || ($("wishTxt")&&$("wishTxt").value.trim()) || st.which || st.bake || st.time || st.cond;
+  show("emptyE", has ? "" : T[lang].eEmpty);
+  return !!has;
 }
 function payload(){
   const t=T[lang], v=id=>$(id)?$(id).value.trim():"";
-  return { type:"feedback", topic, rating:st.rating||"",
+  return { type:"feedback", topic: topic||"general", rating:st.rating||"",
     flavour: topic==="taste"&&st.which ? t.which[st.which] : "",
     baking: topic==="taste"&&st.bake ? t.bake[st.bake] : "",
     ontime: topic==="delivery"&&st.time ? t.time[st.time] : "",
     condition: topic==="delivery"&&st.cond ? t.cond[st.cond] : "",
     wishes: topic==="flavour" ? [...st.wishes].map(w=>T.ar.wish[w]).concat(v("wishTxt")?[v("wishTxt")]:[]).join("، ") : "",
-    text: v("txt"), reply: topic==="note"?v("reply"):"", lang, hp:$("hp").value };
+    text: v("txt"), reply: v("reply"), lang, hp:$("hp").value };
 }
 $("send").onclick=async()=>{
   show("sendE","");
@@ -443,18 +437,21 @@ $("send").onclick=async()=>{
 };
 $("again").onclick=()=>{
   topic=null; Object.assign(st,{rating:0,which:"",bake:"",time:"",cond:""}); st.wishes.clear();
-  $("fields").innerHTML=""; renderTopics();
+  $("fields").innerHTML=""; $("txt").value=""; $("reply").value=""; $("replyBox").hidden=true; $("replyToggle").setAttribute("aria-expanded","false"); renderTopics();
   $("thanks").classList.remove("show"); $("ask").classList.add("show");
 };
 $("form").addEventListener("submit",e=>e.preventDefault());
+$("replyToggle").onclick=()=>{ const open=$("replyBox").hidden; $("replyBox").hidden=!open; $("replyToggle").setAttribute("aria-expanded",String(open)); if(open) $("reply").focus(); };
+$("txt").addEventListener("input",()=>show("emptyE",""));
 
 function setLang(l){
   lang=l; const t=T[l];
   document.documentElement.lang=l; document.documentElement.dir=l==="ar"?"rtl":"ltr";
   document.querySelectorAll("[data-i]").forEach(el=>{if(typeof t[el.dataset.i]==="string")el.textContent=t[el.dataset.i]});
+  document.querySelectorAll("[data-i-ph]").forEach(el=>el.placeholder=t[el.dataset.iPh]);
   window.msTheme&&msTheme.refresh();
   $("l-ar").setAttribute("aria-pressed",l==="ar"); $("l-en").setAttribute("aria-pressed",l==="en");
-  ["topicE","sendE"].forEach(id=>$(id).hidden=true);
+  ["emptyE","sendE"].forEach(id=>$(id).hidden=true);
   renderTopics(); renderFields();
   try{localStorage.setItem("ms-lang",l)}catch(e){}
 }

@@ -23,4 +23,4 @@ Both forms save answers to a Google Sheet as people type (one row per visit, wit
 
 ## Feedback
 
-`/feedback/` collects anonymous opinions (tried the cookies, flavour wishes, delivery, notes/complaints) into the **Feedback** tab of the Google Sheet. No visitor code or TikTok pixel on that page; the sheet keeps the date only. Open a topic directly with `?topic=taste`, `flavour`, `delivery` or `note`.
+`/feedback/` collects anonymous opinions: an open text box first, with optional details (taste rating, flavour wish, delivery rating, complaint) into the **Feedback** tab of the Google Sheet. No visitor code or TikTok pixel on that page; the sheet keeps the date only. Open a topic directly with `?topic=taste`, `flavour`, `delivery` or `note`.
