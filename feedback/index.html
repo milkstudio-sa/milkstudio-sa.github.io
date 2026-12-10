@@ -365,6 +365,8 @@ const T = {
   sending:"جاري الإرسال…"}
 };
 
+// Where the link came from, e.g. ?from=whatsapp or ?from=card — a channel, not a person.
+const SOURCE=((location.search.match(/[?&]from=([a-z0-9_-]{1,30})/i)||[])[1]||"direct").toLowerCase();
 let lang="ar", topic=null;
 const st = { rating:0, which:"", bake:"", time:"", cond:"", wishes:new Set() };
 const $=id=>document.getElementById(id);
@@ -421,7 +423,7 @@ function payload(){
     ontime: topic==="delivery"&&st.time ? t.time[st.time] : "",
     condition: topic==="delivery"&&st.cond ? t.cond[st.cond] : "",
     wishes: topic==="flavour" ? [...st.wishes].map(w=>T.ar.wish[w]).concat(v("wishTxt")?[v("wishTxt")]:[]).join("، ") : "",
-    text: v("txt"), reply: v("reply"), lang, hp:$("hp").value };
+    text: v("txt"), reply: v("reply"), lang, source: SOURCE, hp:$("hp").value };
 }
 $("send").onclick=async()=>{
   show("sendE","");
