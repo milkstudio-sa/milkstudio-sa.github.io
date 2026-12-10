@@ -22,9 +22,10 @@ window.SITE = {
   links: [
     { ar: "اطلب", en: "Order", href: "order/", main: true },
 
+    { ar: "رأيك", en: "Your feedback", href: "feedback/" },
+
     { ar: "عيّنة مجانية للكافيهات", en: "Free sample for cafés", href: "sample/" },
 
-    { ar: "رأيك", en: "Your feedback", href: "feedback/" },
 
     { ar: "تواصل على واتساب", en: "Chat on WhatsApp", whatsapp: "" },
 
