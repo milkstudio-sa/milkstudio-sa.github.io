@@ -12,6 +12,9 @@ window.SITE = {
   // Google Sheet that saves form answers (Apps Script web app URL). Leave "" to turn off.
   sheetUrl: "https://script.google.com/macros/s/AKfycbyPBrfxQqv4UZUPCO3P3YF_wOys-tXoqxtUBPX8Ib2dAoN7HqIStNHDrSeCqGVwtVYc/exec",
 
+  // Official details shown on the Terms page (leave "" to hide a line)
+  legal: { name: "", license: "" },
+
   instagram: "milkstudio.sa",
   tiktok: "milkstudio.sa",
 
