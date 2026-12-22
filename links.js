@@ -15,6 +15,9 @@ window.SITE = {
   // Official details shown on the Terms page (leave "" to hide a line)
   legal: { name: "", license: "" },
 
+  // Google review link (from your Google Business Profile). Leave "" to hide the button.
+  googleReview: "https://g.page/r/CfGABFojWAE_ECE/review",
+
   instagram: "milkstudio.sa",
   tiktok: "milkstudio.sa",
 
