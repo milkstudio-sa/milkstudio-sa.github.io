@@ -263,6 +263,7 @@ html,body{overflow-x:clip;max-width:100%}
 .gr p{font-size:14px}
 .gr .btn{display:inline-flex;gap:8px;align-items:center}
 .gr svg{width:18px;height:18px}
+.gcopied{font-size:13px;color:var(--cocoa);font-weight:600;max-width:32ch}
 .gtop{font-size:13px;color:var(--cocoa-soft)}
 .gtop a{color:var(--cocoa);font-weight:600;text-underline-offset:3px}
 .fbwrap{max-width:620px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:22px}
@@ -309,7 +310,8 @@ html,body{overflow-x:clip;max-width:100%}
           <p data-i="tyP">Every message is read, and the good ideas end up in the oven.</p>
           <div class="gr" data-g hidden>
             <p data-i="gP">If you enjoyed it, a Google review helps others find us.</p>
-            <a class="btn pri" data-g-link target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><span data-i="gB">Review us on Google</span></a>
+            <a class="btn pri" data-g-link id="gBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><span id="gBtxt">Review us on Google</span></a>
+            <p class="gcopied" id="gCopied" hidden></p>
           </div>
           <div class="nav">
             <button type="button" class="btn ghost" id="again" data-i="again">Send another</button>
@@ -337,7 +339,7 @@ const T = {
   txtL:"Write here",txtP:"Write whatever comes to mind, even a couple of words.",
   topicL:"Want to add a detail? (optional)",chip:{taste:"Rate the taste",flavour:"Suggest a flavour",delivery:"Rate the delivery",note:"It's a complaint"},
   replyT:"Want a reply?",replyL:"WhatsApp number (optional)",eEmpty:"Write something, or rate, before sending.",send:"Send",again:"Send another",home:"Back to milkstudio",
-  gTop:"Want to say it publicly?",gTopA:"Review us on Google",gP:"If you enjoyed it, a Google review helps others find us.",gB:"Review us on Google",tyH:"Got it. Thank you.",tyP:"Every message is read, and the good ideas end up in the oven.",
+  gTop:"Want to say it publicly?",gTopA:"Review us on Google",gP:"If you enjoyed it, a Google review helps others find us.",gB:"Review us on Google",gBc:"Copy my words and post on Google",gC:"Copied. On Google, press and hold in the box, then tap Paste.",tyH:"Got it. Thank you.",tyP:"Every message is read, and the good ideas end up in the oven.",
   t_taste:["I tried the cookies","Taste, baking, the bag"],t_flavour:["A flavour I'd love","What should we make next?"],
   t_delivery:["Delivery","Timing and condition"],t_note:["A note or complaint","Or any other suggestion"],
   rateL:"Your rating",rates:["","Not for me","Could be better","Good","Very good","Loved it"],
@@ -358,7 +360,7 @@ const T = {
   txtL:"اكتب هنا",txtP:"اكتب اللي في بالك، ولو كلمتين.",
   topicL:"تبي تضيف تفاصيل؟ (اختياري)",chip:{taste:"قيّم الطعم",flavour:"اقترح نكهة",delivery:"قيّم التوصيل",note:"هذي شكوى"},
   replyT:"تبي نرد عليك؟",replyL:"رقم الواتساب (اختياري)",eEmpty:"اكتب شي، أو قيّم، قبل الإرسال.",send:"أرسل",again:"رأي ثاني",home:"رجوع للصفحة الرئيسية",
-  gTop:"تبي يكون رأيك علني؟",gTopA:"قيّمنا على قوقل",gP:"إذا عجبتك، تقييمك على قوقل يساعد غيرك يلقانا.",gB:"قيّمنا على قوقل",tyH:"وصلنا. شكراً.",tyP:"نقرأ كل رسالة، والأفكار الحلوة تروح للفرن.",
+  gTop:"تبي يكون رأيك علني؟",gTopA:"قيّمنا على قوقل",gP:"إذا عجبتك، تقييمك على قوقل يساعد غيرك يلقانا.",gB:"قيّمنا على قوقل",gBc:"انسخ كلامي وانشره على قوقل",gC:"نسخنا كلامك. في قوقل، اضغط مطوّل في خانة التقييم واختر لصق.",tyH:"وصلنا. شكراً.",tyP:"نقرأ كل رسالة، والأفكار الحلوة تروح للفرن.",
   t_taste:["جربت الكوكيز","الطعم، الخبز، الكيس"],t_flavour:["نكهة تتمنونها","وش نسوي بعدين؟"],
   t_delivery:["التوصيل","الوقت وحالة الطلب"],t_note:["ملاحظة أو شكوى","أو أي اقتراح ثاني"],
   rateL:"تقييمك",rates:["","ما عجبني","يحتاج تحسين","حلو","حلو مرة","حبيته"],
@@ -443,6 +445,7 @@ $("send").onclick=async()=>{
   const b=$("send"), label=b.textContent; b.disabled=true; b.textContent=T[lang].sending;
   try{
     if(url) await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())});
+    lastTxt=$("txt").value.trim(); $("gCopied").hidden=true; setG();
     $("ask").classList.remove("show"); $("thanks").classList.add("show");
     window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
   }catch(e){ show("sendE",T[lang].eSend); }
@@ -454,6 +457,14 @@ $("again").onclick=()=>{
   $("thanks").classList.remove("show"); $("ask").classList.add("show");
 };
 $("form").addEventListener("submit",e=>e.preventDefault());
+var lastTxt="";
+function setG(){ $("gBtxt").textContent=lastTxt?T[lang].gBc:T[lang].gB; if(!$("gCopied").hidden) $("gCopied").textContent=T[lang].gC; }
+function copyTxt(txt){
+  try{ if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt); return true; } }catch(e){}
+  try{ const ta=document.createElement("textarea"); ta.value=txt; ta.setAttribute("readonly",""); ta.style.cssText="position:fixed;opacity:0;top:0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,txt.length); const ok=document.execCommand("copy"); ta.remove(); return ok; }catch(e){ return false; }
+}
+$("gBtn").addEventListener("click",()=>{ if(!lastTxt) return; if(copyTxt(lastTxt)){ const c=$("gCopied"); c.textContent=T[lang].gC; c.hidden=false; } });
 (()=>{const g=(window.SITE&&window.SITE.googleReview)||""; if(!g) return;
   document.querySelectorAll("[data-g-link]").forEach(a=>a.href=g);
   document.querySelectorAll("[data-g]").forEach(el=>el.hidden=false);})();
@@ -468,7 +479,7 @@ function setLang(l){
   window.msTheme&&msTheme.refresh();
   $("l-ar").setAttribute("aria-pressed",l==="ar"); $("l-en").setAttribute("aria-pressed",l==="en");
   ["emptyE","sendE"].forEach(id=>$(id).hidden=true);
-  renderTopics(); renderFields();
+  renderTopics(); renderFields(); setG();
   try{localStorage.setItem("ms-lang",l)}catch(e){}
 }
 $("l-ar").onclick=()=>setLang("ar"); $("l-en").onclick=()=>setLang("en");
