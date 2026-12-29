@@ -102,7 +102,7 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 @keyframes sfDrift{0%,100%{transform:translate(-50%,-50%) rotate(var(--r))}50%{transform:translate(-50%,calc(-50% + 6px)) rotate(calc(var(--r) + 25deg))}}
 @media (prefers-reduced-motion:reduce){.bag.winter .sf{animation:none}}
 .bag.winter h3::after{content:"";display:inline-block;width:.75em;height:.75em;margin-inline-start:.3em;vertical-align:-.05em;background:currentColor;-webkit-mask:url(../img/snowflake.png) center/contain no-repeat;mask:url(../img/snowflake.png) center/contain no-repeat}
-.bag.winter .ltd{background:var(--cocoa);color:var(--wbg,#fff);border-color:var(--cocoa)}
+.bag.winter .ltd{background:transparent;color:var(--cocoa);border-color:var(--cocoa)}
 .bag.winter .wd{position:absolute;z-index:0;pointer-events:none;background:var(--wind);opacity:.9;transform:translate(-50%,-50%) rotate(var(--r));-webkit-mask:url(../img/wind.png) center/contain no-repeat;mask:url(../img/wind.png) center/contain no-repeat;animation:wdSway 7s ease-in-out infinite}
 @keyframes wdSway{0%,100%{transform:translate(-50%,-50%) rotate(var(--r))}50%{transform:translate(calc(-50% + 5px),-50%) rotate(calc(var(--r) - 6deg))}}
 @media (prefers-reduced-motion:reduce){.bag.winter .wd{animation:none}}
