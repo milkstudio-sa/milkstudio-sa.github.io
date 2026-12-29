@@ -103,14 +103,15 @@ input[type="date"]::-webkit-date-and-time-value,input[type="time"]::-webkit-date
 @media (prefers-reduced-motion:reduce){.bag.winter .sf{animation:none}}
 .bag.winter h3::after{content:"";display:inline-block;width:.75em;height:.75em;margin-inline-start:.3em;vertical-align:-.05em;background:currentColor;-webkit-mask:url(../img/snowflake.png) center/contain no-repeat;mask:url(../img/snowflake.png) center/contain no-repeat}
 .bag.winter .ltd{background:transparent;color:var(--cocoa);border-color:var(--cocoa)}
-.bag.winter .wd{position:absolute;z-index:0;pointer-events:none;background:var(--wind);opacity:.9;transform:translate(-50%,-50%) rotate(var(--r));-webkit-mask:url(../img/wind.png) center/contain no-repeat;mask:url(../img/wind.png) center/contain no-repeat;animation:wdSway 7s ease-in-out infinite}
+.bag.winter .wd{position:absolute;z-index:0;pointer-events:none;background:var(--wind);opacity:.9;transform:translate(-50%,-50%) rotate(var(--r));-webkit-mask:url(../img/wind-a.png) center/contain no-repeat;mask:url(../img/wind-a.png) center/contain no-repeat;animation:wdSway 7s ease-in-out infinite}
+.bag.winter .wd2{-webkit-mask-image:url(../img/wind-b.png);mask-image:url(../img/wind-b.png)}
 @keyframes wdSway{0%,100%{transform:translate(-50%,-50%) rotate(var(--r))}50%{transform:translate(calc(-50% + 5px),-50%) rotate(calc(var(--r) - 6deg))}}
 @media (prefers-reduced-motion:reduce){.bag.winter .wd{animation:none}}
 /* WINTER_THEME: S'mores card is inverted (dark card in light mode, light card in dark mode) */
 .bag.winter{--paper:#29211C;--cocoa:#EDE6D6;--cocoa-soft:#B9A898;--line:#3D332C;--wbg:#29211C;--sf:#fff;--snow:#EDE6D6;--sfc:#E2BE8E;--wind:#C3CFD3;color:var(--cocoa);background:var(--paper);border-color:#29211C}
 .bag.winter.has{border-color:#29211C;box-shadow:0 0 0 2px var(--cocoa) inset}
-:root[data-theme="dark"] .bag.winter{--paper:#F6F4EC;--cocoa:#3A2920;--cocoa-soft:#7A5A4B;--line:#D6D1C0;--wbg:#F6F4EC;--sf:#3A2920;--snow:#D6D1C0;--sfc:#B98E63;--wind:#8FA6B2;border-color:#F6F4EC}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bag.winter{--paper:#F6F4EC;--cocoa:#3A2920;--cocoa-soft:#7A5A4B;--line:#D6D1C0;--wbg:#F6F4EC;--sf:#3A2920;--snow:#D6D1C0;--sfc:#B98E63;--wind:#8FA6B2;border-color:#F6F4EC}}
+:root[data-theme="dark"] .bag.winter{--paper:#F6F4EC;--cocoa:#3A2920;--cocoa-soft:#7A5A4B;--line:#D6D1C0;--wbg:#F6F4EC;--sf:#3A2920;--snow:#D6D1C0;--sfc:#B98E63;--wind:#7F98A6;border-color:#F6F4EC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bag.winter{--paper:#F6F4EC;--cocoa:#3A2920;--cocoa-soft:#7A5A4B;--line:#D6D1C0;--wbg:#F6F4EC;--sf:#3A2920;--snow:#D6D1C0;--sfc:#B98E63;--wind:#7F98A6;border-color:#F6F4EC}}
 :root[data-theme="dark"] .bag.winter .sf:not(.sfc){opacity:.35!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bag.winter .sf:not(.sfc){opacity:.35!important}}
 .ltd{background:var(--cocoa);color:var(--board);border-color:var(--cocoa)}
@@ -436,7 +437,7 @@ function renderBags(){
   const t=T[lang];
   $("bags").innerHTML = CONFIG.flavours.map(f=>{
     const any=CONFIG.packs.some(p=>qty[key(f.id,p.n)]);
-    return `<div class="bag retail ${any?"has":""} ${f.winter?"winter":""}">${f.winter?`<i class="wd" style="left:20%;top:30%;width:56px;height:56px;--r:-15deg"></i><i class="wd" style="left:9%;top:68%;width:34px;height:34px;--r:-30deg"></i><i class="sf" style="left:5%;top:12%;width:24px;height:24px;--r:-10deg;opacity:0.9;animation-delay:-0.0s"></i><i class="sfc sf sf2" style="left:94%;top:8%;width:16px;height:16px;--r:15deg;opacity:0.85;animation-delay:-1.3s"></i><i class="sfc sf" style="left:46%;top:6%;width:12px;height:12px;--r:0deg;opacity:0.7;animation-delay:-2.6s"></i><i class="sfc sf sf2" style="left:4%;top:92%;width:16px;height:16px;--r:20deg;opacity:0.8;animation-delay:-3.9s"></i><i class="sf sf2" style="left:56%;top:94%;width:20px;height:20px;--r:-15deg;opacity:0.85;animation-delay:-5.2s"></i><i class="sf" style="left:97%;top:92%;width:12px;height:12px;--r:10deg;opacity:0.7;animation-delay:-6.5s"></i>`:""}
+    return `<div class="bag retail ${any?"has":""} ${f.winter?"winter":""}">${f.winter?`<i class="wd" style="left:15%;top:24%;width:80px;height:80px;--r:-6deg"></i><i class="wd wd2" style="left:12%;top:70%;width:70px;height:70px;--r:-20deg"></i><i class="sf" style="left:5%;top:12%;width:24px;height:24px;--r:-10deg;opacity:0.9;animation-delay:-0.0s"></i><i class="sfc sf sf2" style="left:94%;top:8%;width:16px;height:16px;--r:15deg;opacity:0.85;animation-delay:-1.3s"></i><i class="sfc sf" style="left:46%;top:6%;width:12px;height:12px;--r:0deg;opacity:0.7;animation-delay:-2.6s"></i><i class="sfc sf sf2" style="left:4%;top:92%;width:16px;height:16px;--r:20deg;opacity:0.8;animation-delay:-3.9s"></i><i class="sf sf2" style="left:56%;top:94%;width:20px;height:20px;--r:-15deg;opacity:0.85;animation-delay:-5.2s"></i><i class="sf" style="left:97%;top:92%;width:12px;height:12px;--r:10deg;opacity:0.7;animation-delay:-6.5s"></i>`:""}
       <img class="swatch" src="../img/${f.img}" alt="" width="52" height="52">
       <div style="min-width:0"><h3>${lang==="ar"?f.ar:f.en}</h3>${f.until?`<span class="ltd">${t.limited}</span>`:""}<p>${lang==="ar"?f.arD:f.enD}</p></div>
       <div class="packs">${CONFIG.packs.map(p=>{const k=key(f.id,p.n),q=qty[k];return `
