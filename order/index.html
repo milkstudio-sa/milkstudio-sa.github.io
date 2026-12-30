@@ -408,7 +408,10 @@ const ref = (()=>{const d=new Date();const p=n=>String(n).padStart(2,"0");return
 const fmt = n => n.toLocaleString("en-US");
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-const tomorrow=(()=>{const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`})();
+const tomorrowReal=(()=>{const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`})();
+// Earliest delivery day. Thursday 31 Dec 2026 is closed, so deliveries open from Friday 1 Jan 2027.
+const FIRST_OPEN="2027-01-01";
+const tomorrow= tomorrowReal<FIRST_OPEN ? FIRST_OPEN : tomorrowReal;
 $("dFrom").min=tomorrow; $("dTo").min=tomorrow;
 window.msCal = msCalendar($("cal"), { from:$("dFrom"), to:$("dTo"), min:tomorrow, lang:()=>lang });
 $("dFrom").addEventListener("change",()=>{const f=$("dFrom").value;$("dTo").min=f||tomorrow;if(f&&(!$("dTo").value||$("dTo").value<f))$("dTo").value=f;update()});
