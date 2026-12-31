@@ -409,8 +409,8 @@ const fmt = n => n.toLocaleString("en-US");
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const tomorrowReal=(()=>{const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`})();
-// Earliest delivery day. Thursday 31 Dec 2026 is closed, so deliveries open from Friday 1 Jan 2027.
-const FIRST_OPEN="2027-01-01";
+// Earliest delivery day. Thu 31 Dec, Fri 1 Jan and Sat 2 Jan are closed, so deliveries open from Sunday 3 Jan 2027.
+const FIRST_OPEN="2027-01-03";
 const tomorrow= tomorrowReal<FIRST_OPEN ? FIRST_OPEN : tomorrowReal;
 $("dFrom").min=tomorrow; $("dTo").min=tomorrow;
 window.msCal = msCalendar($("cal"), { from:$("dFrom"), to:$("dTo"), min:tomorrow, lang:()=>lang });
@@ -525,6 +525,13 @@ function setLang(l){
   document.querySelectorAll("[data-i-ph]").forEach(el=>el.placeholder=t[el.dataset.iPh]);
   window.msTheme&&msTheme.refresh();
   window.msCal&&msCal.render();
+  if(tomorrow!==tomorrowReal){ // temporary closure: say when the first delivery day is
+    const dt=new Date(tomorrow+"T12:00:00"), loc=l==="ar"?"ar-SA-u-ca-gregory-nu-latn":"en-GB";
+    const d=(l==="ar"?"يوم ":"")+dt.toLocaleDateString(loc,{weekday:"long"})+" "+dt.toLocaleDateString(loc,{day:"numeric",month:"long"});
+    document.querySelector("[data-i=winH]").textContent = l==="ar"
+      ? `نوصّل من 11 الصبح إلى 2 الظهر، يمديكم تخبزونها وتتقهوون عليها المغرب. أقرب توصيل ${d}، اختر الأيام اللي تناسبك.`
+      : `We deliver between 11 am and 2 pm, in time to bake them for coffee at Maghrib. The earliest delivery is ${d}, pick the days that suit you.`;
+  }
   $("l-ar").setAttribute("aria-pressed",l==="ar"); $("l-en").setAttribute("aria-pressed",l==="en");
   ["nameE","locE","dateE","bagE"].forEach(id=>$(id).hidden=true);
   renderBags(); update(); if(step===3) go(3);
