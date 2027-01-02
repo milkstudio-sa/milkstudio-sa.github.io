@@ -409,8 +409,8 @@ const fmt = n => n.toLocaleString("en-US");
 const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const tomorrowReal=(()=>{const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`})();
-// Earliest delivery day. Thu 31 Dec to Sun 3 Jan are closed, so deliveries open from Monday 4 Jan 2027.
-const FIRST_OPEN="2027-01-04";
+// Earliest delivery day. Thu 31 Dec to Mon 4 Jan are closed, so deliveries open from Tuesday 5 Jan 2027.
+const FIRST_OPEN="2027-01-05";
 const tomorrow= tomorrowReal<FIRST_OPEN ? FIRST_OPEN : tomorrowReal;
 $("dFrom").min=tomorrow; $("dTo").min=tomorrow;
 window.msCal = msCalendar($("cal"), { from:$("dFrom"), to:$("dTo"), min:tomorrow, lang:()=>lang });
